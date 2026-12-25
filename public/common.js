@@ -6,7 +6,14 @@ export const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } }
 };
 
+// The Node server never serves a /public/ path, so seeing one means a static host with no server behind it.
+const demo = location.pathname.includes('/public/') && (await import('./demo.js')).demo;
+const DEMO_NOTE = { en: 'Online demo: everything you enter stays in this browser. Staff password: demo', ar: 'نسخة تجريبية: كل ما تدخله يبقى في هذا المتصفح. كلمة مرور الموظفين: demo' };
+const note = demo && el('p', { className: 'demo-note' });
+if (note) document.body.prepend(note);
+
 export async function api(method, url, body) {
+  if (demo) return demo(method, url, body);
   let res;
   try { res = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body && JSON.stringify(body) }); }
   catch { throw new Error('offline'); }
@@ -26,6 +33,7 @@ export function language(TEXT, onChange) {
     document.querySelectorAll('[data-t]').forEach(n => { n.textContent = TEXT[lang][n.dataset.t]; });
     $('lang').textContent = lang === 'ar' ? 'English' : 'العربية';
     $('lang').lang = lang === 'ar' ? 'en' : 'ar';
+    if (note) note.textContent = DEMO_NOTE[lang];
     onChange();
   };
   $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; store.set('lang', lang); apply(); };

@@ -105,3 +105,4 @@ footer { border-top: 1px solid var(--rule); padding-block: 1.4rem 2.4rem; color:
 .login .primary { width: 100%; margin-top: 1.2rem; }
 .board-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.4rem; }
 .schedule li > div { overflow-wrap: anywhere; min-width: 0; }
+.demo-note { margin: 0; padding: .5rem 1rem; background: #1c2030; color: #fff; text-align: center; font-size: .9rem; }
