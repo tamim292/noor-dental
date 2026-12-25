@@ -69,3 +69,18 @@ test('phone numbers and clinic time', () => {
   for (const bad of ['', null, '0131234567', '02012345678', '010123456789']) assert.equal(cleanPhone(bad), null);
   assert.deepEqual(cairoNow(new Date('2027-01-02T22:30:00Z')), { day: '2027-01-03', minute: 30 });
 });
+
+test('the browser-only demo books, refuses a double booking and guards the staff view', async () => {
+  const { demo } = await import('./public/demo.js');
+  const { days } = await demo('GET', '/api/availability?service=filling');
+  const day = days.find((d, i) => i > 0 && !d.closed && d.periods.morning.some(s => s.free));
+  const time = day.periods.morning.find(s => s.free).time;
+  const body = { service: 'filling', day: day.day, time, name: 'Test Patient', phone: '01012345678' };
+  const mine = await demo('POST', '/api/bookings', body);
+  await assert.rejects(demo('POST', '/api/bookings', { ...body, service: 'checkup', time: time + 30 }), { message: 'taken' });
+  await assert.rejects(demo('GET', '/api/staff/bookings'), { message: 'signed_out' });
+  await demo('POST', '/api/login', { password: 'demo' });
+  assert.ok((await demo('GET', '/api/staff/bookings')).bookings.some(b => b.id === mine.id));
+  await demo('DELETE', `/api/bookings/${mine.token}`, {});
+  await assert.rejects(demo('GET', `/api/bookings/${mine.token}`), { message: 'not_found' });
+});
