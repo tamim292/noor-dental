@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Dental: book an appointment</title>
+  <meta name="description" content="Demo clinic website with online appointment booking in English and Arabic.">
+  <meta name="theme-color" content="#ffb3ae">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffb3ae'/><path d='M8 6h16v10q0 10-4 10-2 0-4-6-2 6-4 6-4 0-4-10z' fill='%23fff'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wrap bar">
+    <a class="brand" href="#book" data-t="brand">Noor Dental</a>
+    <nav>
+      <a href="#book" id="nav-book" data-t="navBook">Book</a>
+      <a href="#clinic" id="nav-clinic" data-t="navClinic">Staff</a>
+      <button id="lang" type="button" lang="ar">العربية</button>
+    </nav>
+  </header>
+
+  <main id="view-book">
+    <section class="intro">
+      <div class="wrap">
+        <h1 data-t="title">Book your dentist in under a minute.</h1>
+        <p data-t="intro">Pick a treatment, then a time that suits you. The clinic is open Saturday to Thursday.</p>
+      </div>
+      <div class="teeth" aria-hidden="true"></div>
+    </section>
+
+    <p class="wrap notice" id="notice" role="status"></p>
+
+    <form class="wrap booking" id="form" novalidate>
+      <fieldset>
+        <legend data-t="chooseService">What do you need?</legend>
+        <div class="services" id="services"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-t="chooseDay">Which day?</legend>
+        <div class="days" id="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend data-t="chooseTime">What time?</legend>
+        <div id="slots" aria-live="polite"></div>
+        <p class="error" id="slot-error" role="alert"></p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="yourDetails">Your details</legend>
+        <div class="fields">
+          <div>
+            <label for="name" data-t="name">Full name</label>
+            <input id="name" autocomplete="name" maxlength="60" aria-describedby="name-error">
+            <p class="error" id="name-error" role="alert"></p>
+          </div>
+          <div>
+            <label for="phone" data-t="phone">Egyptian mobile number</label>
+            <input id="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX" aria-describedby="phone-error">
+            <p class="error" id="phone-error" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+      <div class="confirm-row">
+        <p id="summary" aria-live="polite"></p>
+        <button class="primary" id="confirm" type="submit" data-t="confirm">Confirm booking</button>
+      </div>
+      <p class="hint" data-t="hint">This is a demo clinic, so please use made-up details.</p>
+    </form>
+
+    <section class="wrap done" id="done" tabindex="-1" hidden>
+      <h2 data-t="doneTitle">Your appointment is booked</h2>
+      <p id="done-text"></p>
+      <div class="actions">
+        <button class="primary" id="calendar" type="button" data-t="calendar">Add to calendar</button>
+        <button class="secondary" id="again" type="button" data-t="again">Book another</button>
+        <button class="secondary" id="cancel-mine" type="button" data-t="cancelMine">Cancel appointment</button>
+      </div>
+      <p class="error" id="done-error" role="alert"></p>
+    </section>
+  </main>
+
+  <main id="view-clinic" class="wrap" hidden>
+    <form class="login" id="login" hidden>
+      <h1 class="small" data-t="signIn">Staff sign-in</h1>
+      <input type="text" name="username" value="staff" autocomplete="username" hidden>
+      <label for="password" data-t="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required aria-describedby="login-error">
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="primary" type="submit" data-t="signInButton">Sign in</button>
+    </form>
+    <p class="error" id="staff-error" role="alert"></p>
+    <div id="board" hidden>
+      <div class="board-head">
+        <h1 class="small" data-t="clinicTitle">Clinic schedule</h1>
+        <button class="secondary" id="logout" type="button" data-t="logout">Sign out</button>
+      </div>
+      <div class="days" id="clinic-days"></div>
+      <p class="lead" id="clinic-count" aria-live="polite"></p>
+      <ul class="schedule" id="schedule"></ul>
+    </div>
+  </main>
+  <footer class="wrap" data-t="footer">Demo project by Tamim Moharam. Noor Dental is not a real clinic.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
